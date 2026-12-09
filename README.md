@@ -173,13 +173,13 @@ The model is downloaded when the container starts for the first time. Its Huggin
 curl http://localhost:8000/health
 ```
 
-Expected health response after the model has loaded:
+Example health response after the model has loaded (the device value reflects the actual runtime device):
 
 ```json
 {
   "status": "ok",
   "model": "ilyali034/ruT5-base-smart-home",
-  "device": "auto"
+  "device": "cpu"
 }
 ```
 
