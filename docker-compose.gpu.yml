@@ -1,5 +1,8 @@
 services:
   smart-home-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
     gpus: all
     environment:
       DEVICE: cuda
