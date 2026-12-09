@@ -135,14 +135,14 @@ The values above illustrate the response shape; the actual generated content dep
 
 ## Docker deployment
 
-Docker is the recommended way to run the API as an isolated service. The image uses a CUDA-enabled PyTorch runtime and can run on CPU by default; GPU access must be explicitly enabled.
+Docker is the recommended way to run the API as an isolated service. The default image is optimized for CPU inference. A separate CUDA image and Compose override are provided for NVIDIA GPU deployments.
 
 ### Requirements
 
 - Docker Engine.
 - Docker Compose v2.
 - Internet access on the first start to download model weights from Hugging Face.
-- For GPU inference: an NVIDIA GPU, a compatible host driver, and NVIDIA Container Toolkit.
+- For GPU inference: an NVIDIA GPU, a compatible host driver, NVIDIA Container Toolkit, and a recent Docker Compose v2 release with GPU support.
 
 ### 1. Build and start
 
@@ -205,7 +205,7 @@ Start the service with the GPU override:
 docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build -d
 ```
 
-The override enables GPU passthrough and sets `DEVICE=cuda`. To return to CPU mode, start the default Compose configuration.
+The override switches the build to `Dockerfile.gpu`, enables GPU passthrough, and sets `DEVICE=cuda`. The GPU image uses a CUDA-enabled PyTorch runtime. To return to CPU mode, start the default Compose configuration.
 
 ### 4. Stop the service
 
