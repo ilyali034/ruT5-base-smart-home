@@ -1,0 +1,5 @@
+services:
+  smart-home-api:
+    gpus: all
+    environment:
+      DEVICE: cuda
