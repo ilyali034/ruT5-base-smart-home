@@ -24,7 +24,7 @@ async def lifespan(app: FastAPI):
     try:
         device = None if DEVICE == "auto" else DEVICE
         model_instance = SmartHomeModel(MODEL_ID, device=device)
-        logger.info("Model loaded successfully")
+        logger.info("Model loaded successfully on %s", model_instance.device)
     except Exception:
         logger.exception("Could not load the model")
         raise
@@ -58,7 +58,11 @@ def root():
 def health():
     if model_instance is None:
         raise HTTPException(status_code=503, detail="Model is not ready")
-    return {"status": "ok", "model": MODEL_ID, "device": DEVICE}
+    return {
+        "status": "ok",
+        "model": MODEL_ID,
+        "device": str(model_instance.device),
+    }
 
 
 @app.post("/predict")
