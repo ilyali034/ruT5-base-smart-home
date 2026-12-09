@@ -1,0 +1,21 @@
+services:
+  smart-home-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rut5-smart-home:latest
+    container_name: rut5-smart-home-api
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      MODEL_ID: ${MODEL_ID:-ilyali034/ruT5-base-smart-home}
+      DEVICE: ${DEVICE:-auto}
+      MAX_NEW_TOKENS: ${MAX_NEW_TOKENS:-160}
+      HF_HOME: /models/huggingface
+    volumes:
+      - model-cache:/models/huggingface
+    restart: unless-stopped
+    init: true
+
+volumes:
+  model-cache:
